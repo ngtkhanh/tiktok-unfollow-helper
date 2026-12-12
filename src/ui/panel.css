@@ -1,0 +1,332 @@
+#tt-unfollow-helper-root {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2147483000;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #f1f5f9;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+#tt-unfollow-helper-root * {
+  box-sizing: border-box;
+}
+
+.ttuh-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #12141a;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.ttuh-pill:hover {
+  border-color: #25f4ee;
+}
+
+.ttuh-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fe2c55;
+  box-shadow: 0 0 0 2px rgba(37, 244, 238, 0.45);
+}
+
+.ttuh-card {
+  width: 356px;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  background: #12141a;
+  border: 1px solid #2b3242;
+  border-radius: 14px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58);
+  overflow: hidden;
+}
+
+.ttuh-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  background: #181b24;
+  border-bottom: 1px solid #262c3a;
+}
+
+.ttuh-title {
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ttuh-icon-btn {
+  background: transparent;
+  color: #94a3b8;
+  border: 1px solid #2d3548;
+  border-radius: 7px;
+  padding: 3px 9px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.ttuh-icon-btn:hover {
+  color: #fff;
+  border-color: #475569;
+}
+
+.ttuh-body {
+  padding: 12px 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ttuh-guide {
+  background: #1a202c;
+  border: 1px solid #2b3447;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.ttuh-status {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #1e2433;
+  border-left: 3px solid #25f4ee;
+  font-size: 12px;
+  color: #e2e8f0;
+}
+
+.ttuh-status.warn {
+  border-left-color: #f59e0b;
+  background: #2b2113;
+}
+
+.ttuh-status.danger {
+  border-left-color: #fe2c55;
+  background: #2c151d;
+}
+
+.ttuh-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.ttuh-stat {
+  background: #181c26;
+  border: 1px solid #262d3d;
+  border-radius: 8px;
+  padding: 7px 6px;
+  text-align: center;
+}
+
+.ttuh-stat-num {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.ttuh-stat-label {
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.ttuh-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ttuh-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  color: #fff;
+}
+
+.ttuh-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ttuh-btn-secondary {
+  background: #2563eb;
+}
+
+.ttuh-btn-primary {
+  background: #fe2c55;
+}
+
+.ttuh-btn-stop {
+  grid-column: span 2;
+  background: #334155;
+}
+
+.ttuh-section {
+  border-top: 1px solid #252b39;
+  padding-top: 8px;
+}
+
+.ttuh-section summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #cbd5e1;
+  font-size: 12px;
+  user-select: none;
+}
+
+.ttuh-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ttuh-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ttuh-field.full {
+  grid-column: span 2;
+}
+
+.ttuh-field label {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.ttuh-field input,
+.ttuh-field textarea {
+  background: #0d1016;
+  color: #f8fafc;
+  border: 1px solid #2e374b;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+.ttuh-field input.ttuh-input-error,
+.ttuh-field textarea.ttuh-input-error {
+  border-color: #fe2c55;
+  background: #241219;
+}
+
+.ttuh-config-feedback {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #94a3b8;
+}
+
+.ttuh-config-feedback.error {
+  color: #fda4af;
+}
+
+.ttuh-config-feedback.warn {
+  color: #fcd34d;
+}
+
+.ttuh-config-feedback.ok {
+  color: #6ee7b7;
+}
+
+.ttuh-field textarea {
+  min-height: 58px;
+  resize: vertical;
+}
+
+.ttuh-row-btns {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.ttuh-mini-btn {
+  flex: 1;
+  background: #232a3a;
+  color: #e2e8f0;
+  border: 1px solid #354057;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ttuh-mini-btn:hover {
+  background: #2d364b;
+}
+
+.ttuh-log {
+  margin-top: 8px;
+  max-height: 150px;
+  overflow-y: auto;
+  background: #0d1016;
+  border: 1px solid #262c3a;
+  border-radius: 8px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ttuh-log-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  padding: 3px 5px;
+  border-radius: 5px;
+  background: #141822;
+}
+
+.ttuh-badge {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ttuh-badge.keep {
+  background: #164e63;
+  color: #67e8f9;
+}
+
+.ttuh-badge.target {
+  background: #7c2d12;
+  color: #fdba74;
+}
+
+.ttuh-badge.done {
+  background: #14532d;
+  color: #86efac;
+}
+
+.ttuh-badge.skip {
+  background: #334155;
+  color: #cbd5e1;
+}
+
+.ttuh-hidden {
+  display: none !important;
+}

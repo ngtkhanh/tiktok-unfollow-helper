@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TikTok Unfollow Helper</title>
+    <style>
+      body {
+        margin: 0;
+        width: 300px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #12141a;
+        color: #f1f5f9;
+        padding: 14px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 15px;
+      }
+      p {
+        margin: 0 0 10px;
+        font-size: 12px;
+        color: #cbd5e1;
+        line-height: 1.45;
+      }
+      .stat-box {
+        background: #1a1f2b;
+        border: 1px solid #2b3345;
+        border-radius: 8px;
+        padding: 9px 10px;
+        margin-bottom: 10px;
+        font-size: 12px;
+      }
+      .stat-num {
+        font-size: 18px;
+        font-weight: 700;
+        color: #25f4ee;
+      }
+      button {
+        width: 100%;
+        border: none;
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        background: #fe2c55;
+        color: #fff;
+      }
+      button:hover {
+        opacity: 0.92;
+      }
+      .wl-box {
+        margin: 10px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .wl-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .wl-field {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .wl-field.full {
+        grid-column: span 2;
+      }
+      .wl-box label {
+        font-size: 11px;
+        color: #94a3b8;
+      }
+      .wl-box input,
+      .wl-box textarea {
+        width: 100%;
+        box-sizing: border-box;
+        background: #0d1016;
+        color: #f8fafc;
+        border: 1px solid #2e374b;
+        border-radius: 7px;
+        padding: 6px 8px;
+        font-size: 12px;
+        font-family: inherit;
+      }
+      .wl-box textarea {
+        min-height: 60px;
+        resize: vertical;
+      }
+      .btn-secondary {
+        background: #2563eb;
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+      .wl-box input.input-error,
+      .wl-box textarea.input-error {
+        border-color: #fe2c55;
+        background: #241219;
+      }
+      .hint {
+        margin-top: 8px;
+        font-size: 11px;
+        color: #94a3b8;
+        line-height: 1.4;
+      }
+      .hint.error {
+        color: #fda4af;
+      }
+      .hint.warn {
+        color: #fcd34d;
+      }
+      .hint.ok {
+        color: #6ee7b7;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>TikTok Unfollow Helper</h1>
+    <div class="stat-box">
+      <div>Tổng tài khoản đã hủy:</div>
+      <div class="stat-num" id="totalCount">0</div>
+      <div class="hint" id="lastRun">Chưa chạy lần nào</div>
+    </div>
+    <p>
+      1. Mở TikTok trên Edge và vào trang cá nhân.<br />
+      2. Bấm vào mục <strong>Following</strong> để mở danh sách.<br />
+      3. Dùng bảng nổi góc dưới phải màn hình để <strong>Quét thử</strong> hoặc <strong>Hủy theo đợt</strong>.
+    </p>
+    <div class="wl-box">
+      <div class="wl-grid">
+        <div class="wl-field">
+          <label for="popupBatch">Tối đa / đợt</label>
+          <input id="popupBatch" type="number" min="1" max="2000" />
+        </div>
+        <div class="wl-field">
+          <label for="popupBreakEvery">Nghỉ sau mỗi</label>
+          <input id="popupBreakEvery" type="number" min="5" max="100" />
+        </div>
+        <div class="wl-field">
+          <label for="popupMinDelay">Nghỉ min (s)</label>
+          <input id="popupMinDelay" type="number" min="0.1" max="60" step="0.1" />
+        </div>
+        <div class="wl-field">
+          <label for="popupMaxDelay">Nghỉ max (s)</label>
+          <input id="popupMaxDelay" type="number" min="0.1" max="120" step="0.1" />
+        </div>
+        <div class="wl-field full">
+          <label for="popupBreakSec">Nghỉ giải lao đợt (giây)</label>
+          <input id="popupBreakSec" type="number" min="5" max="300" />
+        </div>
+      </div>
+      <label for="popupWhitelist">Whitelist (@username giữ lại):</label>
+      <textarea id="popupWhitelist" placeholder="@id_can_giu_1, @id_can_giu_2"></textarea>
+      <button id="saveWhitelistBtn" class="btn-secondary" type="button">Lưu cài đặt & Whitelist</button>
+    </div>
+    <button id="openPanelBtn" type="button">Mở bảng điều khiển trên TikTok</button>
+    <div class="hint" id="feedback"></div>
+    <script src="../core/classifier.js"></script>
+    <script src="../core/storage.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

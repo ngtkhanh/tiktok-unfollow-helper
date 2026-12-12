@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "TikTok Unfollow Helper",
+  "version": "1.0.0",
+  "description": "Ho tro quet va huy follow tai khoan khong follow lai tren TikTok Web theo dot an toan.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "TikTok Unfollow Helper",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.tiktok.com/*"
+      ],
+      "css": [
+        "src/ui/panel.css"
+      ],
+      "js": [
+        "src/core/classifier.js",
+        "src/core/safety.js",
+        "src/core/storage.js",
+        "src/core/csv.js",
+        "src/dom/tiktokDom.js",
+        "src/ui/panel.js",
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
